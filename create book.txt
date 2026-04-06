@@ -1,0 +1,53 @@
+#!/bin/bash
+file="address_book.txt"
+while true
+do
+ echo "------ Address Book ------"
+ echo "1. Add Record"
+ echo "2. View Records"
+ echo "3. Search Record"
+ echo "4. Delete Record"
+ echo "5. Exit"
+ echo "Enter your choice:"
+ read choice
+ case $choice in
+ 1)
+ echo "Enter Name:"
+ read name
+ echo "Enter Phone:"
+ read phone
+ echo "Enter City:"
+ read city
+ echo "$name | $phone | $city" >> $file
+ echo "Record Added!"
+ ;;
+ 
+ 2)
+ echo "All Records:"
+ cat $file
+ ;;
+ 
+ 3)
+ echo "Enter name to search:"
+ read search
+ grep -i "$search" $file
+ ;;
+ 
+ 4)
+ echo "Enter name to delete:"
+ read del
+ grep -v -i "$del" $file > temp.txt
+ mv temp.txt $file
+ echo "Record Deleted!"
+ ;;
+ 
+ 5)
+ echo "Exiting..."
+ break
+ ;;
+ 
+ *)
+ echo "Invalid Choice!"
+ ;;
+ esac
+done
