@@ -1,0 +1,99 @@
+#!/bin/bash
+
+echo "Enter address book file name:"
+read file
+
+while true
+do
+    echo "------ ADDRESS BOOK ------"
+    echo "1. Create Address Book"
+    echo "2. View Address Book"
+    echo "3. Insert Record"
+    echo "4. Delete Record"
+    echo "5. Modify Record"
+    echo "6. Exit"
+    echo "Enter your choice:"
+    read ch
+
+    case $ch in
+    1)
+        if [ -f "$file" ]
+        then
+            echo "Address book already exists."
+        else
+            touch "$file"
+            echo "Address book created successfully."
+        fi
+        ;;
+
+    2)
+        if [ -f "$file" ]
+        then
+            echo "------ Records ------"
+            cat "$file"
+        else
+            echo "Address book does not exist."
+        fi
+        ;;
+
+    3)
+        if [ -f "$file" ]
+        then
+            echo "Enter Name:"
+            read name
+            echo "Enter Phone:"
+            read phone
+            echo "Enter City:"
+            read city
+            echo "$name | $phone | $city" >> "$file"
+            echo "Record inserted successfully."
+        else
+            echo "Create address book first."
+        fi
+        ;;
+
+    4)
+        if [ -f "$file" ]
+        then
+            echo "Enter name to delete:"
+            read name
+            grep -v "$name" "$file" > temp.txt
+            mv temp.txt "$file"
+            echo "Record deleted successfully."
+        else
+            echo "File not found."
+        fi
+        ;;
+
+    5)
+        if [ -f "$file" ]
+        then
+            echo "Enter name to modify:"
+            read name
+            grep -v "$name" "$file" > temp.txt
+
+            echo "Enter new Name:"
+            read newname
+            echo "Enter new Phone:"
+            read newphone
+            echo "Enter new City:"
+            read newcity
+
+            echo "$newname | $newphone | $newcity" >> temp.txt
+            mv temp.txt "$file"
+            echo "Record modified successfully."
+        else
+            echo "File not found."
+        fi
+        ;;
+
+    6)
+        echo "Exiting..."
+        exit
+        ;;
+
+    *)
+        echo "Invalid choice."
+        ;;
+    esac
+done
