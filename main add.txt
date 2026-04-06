@@ -16,84 +16,51 @@ do
     read ch
 
     case $ch in
-    1)
-        if [ -f "$file" ]
-        then
-            echo "Address book already exists."
-        else
-            touch "$file"
-            echo "Address book created successfully."
-        fi
-        ;;
-
-    2)
-        if [ -f "$file" ]
-        then
-            echo "------ Records ------"
-            cat "$file"
-        else
-            echo "Address book does not exist."
-        fi
-        ;;
-
-    3)
-        if [ -f "$file" ]
-        then
-            echo "Enter Name:"
-            read name
-            echo "Enter Phone:"
-            read phone
-            echo "Enter City:"
-            read city
-            echo "$name | $phone | $city" >> "$file"
-            echo "Record inserted successfully."
-        else
-            echo "Create address book first."
-        fi
-        ;;
-
-    4)
-        if [ -f "$file" ]
-        then
-            echo "Enter name to delete:"
-            read name
-            grep -v "$name" "$file" > temp.txt
-            mv temp.txt "$file"
-            echo "Record deleted successfully."
-        else
-            echo "File not found."
-        fi
-        ;;
-
-    5)
-        if [ -f "$file" ]
-        then
-            echo "Enter name to modify:"
-            read name
-            grep -v "$name" "$file" > temp.txt
-
-            echo "Enter new Name:"
-            read newname
-            echo "Enter new Phone:"
-            read newphone
-            echo "Enter new City:"
-            read newcity
-
-            echo "$newname | $newphone | $newcity" >> temp.txt
-            mv temp.txt "$file"
-            echo "Record modified successfully."
-        else
-            echo "File not found."
-        fi
-        ;;
-
-    6)
-        echo "Exiting..."
-        exit
-        ;;
-
-    *)
-        echo "Invalid choice."
-        ;;
-    esac
+ 1)
+ > $file
+ echo "Address Book Created!"
+ ;;
+ 2)
+ echo "Records:"
+ cat $file
+ ;;
+ 3)
+ echo "Enter Name:"
+ read name
+ echo "Enter Phone:"
+ read phone
+ echo "Enter City:"
+ read city
+ echo "$name | $phone | $city" >> $file
+ echo "Record Inserted!"
+ ;;
+ 4)
+ echo "Enter name to delete:"
+ read del
+ grep -v -i "$del" $file > temp.txt
+ mv temp.txt $file
+ echo "Record Deleted!"
+ ;;
+ 5)
+ echo "Enter name to modify:"
+ read mod
+ grep -v -i "$mod" $file > temp.txt
+ echo "Enter New Name:"
+ read name
+ echo "Enter New Phone:"
+ read phone
+ echo "Enter New City:"
+ read city
+ echo "$name | $phone | $city" >> temp.txt
+ mv temp.txt $file
+ echo "Record Modified!"
+ ;;
+ 6)
+ echo "Exiting..."
+ break
+ ;;
+ *)
+ echo "Invalid Choice!"
+ ;;
+ esac
 done
