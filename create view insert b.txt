@@ -1,0 +1,42 @@
+#!/bin/bash
+file="address.txt"
+while true
+do
+ echo "----- Address Book -----"
+ echo "1. Create Address Book"
+ echo "2. View Address Book"
+ echo "3. Insert Record"
+ echo "4. Exit"
+ echo "Enter your choice:"
+ read ch
+ case $ch in
+ 1)
+ > $file
+ echo "Address Book Created!"
+ ;;
+ 
+ 2)
+ echo "Address Book Records:"
+ cat $file
+ ;;
+ 
+ 3)
+ echo "Enter Name:"
+ read name
+ echo "Enter Phone:"
+ read phone
+ echo "Enter City:"
+ read city
+ echo "$name | $phone | $city" >> $file
+ echo "Record Inserted!"
+ ;;
+ 
+ 4)
+ break
+ ;;
+ 
+ *)
+ echo "Invalid Choice!"
+ ;;
+ esac
+done
